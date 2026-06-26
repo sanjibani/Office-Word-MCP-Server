@@ -107,7 +107,7 @@ async def add_heading(filename: str, text: str, level: int = 1,
         doc.save(filename)
         return f"Heading '{text}' (level {level}) added to {filename}"
     except Exception as e:
-        return f"Failed to add heading: {str(e)}"
+        raise
 
 
 async def add_paragraph(filename: str, text: str, style: Optional[str] = None,
@@ -169,7 +169,7 @@ async def add_paragraph(filename: str, text: str, style: Optional[str] = None,
         doc.save(filename)
         return f"Paragraph added to {filename}"
     except Exception as e:
-        return f"Failed to add paragraph: {str(e)}"
+        raise
 
 
 async def add_table(filename: str, rows: int, cols: int, data: Optional[List[List[str]]] = None) -> str:
@@ -216,7 +216,7 @@ async def add_table(filename: str, rows: int, cols: int, data: Optional[List[Lis
         doc.save(filename)
         return f"Table ({rows}x{cols}) added to {filename}"
     except Exception as e:
-        return f"Failed to add table: {str(e)}"
+        raise
 
 
 async def add_picture(filename: str, image_path: str, width: Optional[float] = None) -> str:
@@ -247,7 +247,7 @@ async def add_picture(filename: str, image_path: str, width: Optional[float] = N
         if image_size <= 0:
             return f"Image file appears to be empty: {abs_image_path} (0 KB)"
     except Exception as size_error:
-        return f"Error checking image file: {str(size_error)}"
+        raise
     
     # Check if file is writeable
     is_writeable, error_message = check_file_writeable(abs_filename)
@@ -300,7 +300,7 @@ async def add_page_break(filename: str) -> str:
         doc.save(filename)
         return f"Page break added to {filename}."
     except Exception as e:
-        return f"Failed to add page break: {str(e)}"
+        raise
 
 
 async def add_table_of_contents(filename: str, title: str = "Table of Contents", max_level: int = 3) -> str:
@@ -389,7 +389,7 @@ async def add_table_of_contents(filename: str, title: str = "Table of Contents",
         
         return f"Table of contents with {len(headings)} entries added to {filename}"
     except Exception as e:
-        return f"Failed to add table of contents: {str(e)}"
+        raise
 
 
 async def delete_paragraph(filename: str, paragraph_index: int) -> str:
@@ -425,7 +425,7 @@ async def delete_paragraph(filename: str, paragraph_index: int) -> str:
         doc.save(filename)
         return f"Paragraph at index {paragraph_index} deleted successfully."
     except Exception as e:
-        return f"Failed to delete paragraph: {str(e)}"
+        raise
 
 
 async def search_and_replace(filename: str, find_text: str, replace_text: str) -> str:
@@ -458,7 +458,7 @@ async def search_and_replace(filename: str, find_text: str, replace_text: str) -
         else:
             return f"No occurrences of '{find_text}' found."
     except Exception as e:
-        return f"Failed to search and replace: {str(e)}"
+        raise
 
 async def insert_header_near_text_tool(filename: str, target_text: str = None, header_title: str = "", position: str = 'after', header_style: str = 'Heading 1', target_paragraph_index: int = None) -> str:
     """Insert a header (with specified style) before or after the target paragraph. Specify by text or paragraph index."""

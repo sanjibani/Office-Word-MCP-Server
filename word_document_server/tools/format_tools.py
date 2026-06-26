@@ -129,7 +129,7 @@ async def format_text(filename: str, paragraph_index: int, start_pos: int, end_p
         doc.save(filename)
         return f"Text '{target_text}' formatted successfully in paragraph {paragraph_index}."
     except Exception as e:
-        return f"Failed to format text: {str(e)}"
+        raise
 
 
 async def create_custom_style(filename: str, style_name: str, 
@@ -186,7 +186,7 @@ async def create_custom_style(filename: str, style_name: str,
         doc.save(filename)
         return f"Style '{style_name}' created successfully."
     except Exception as e:
-        return f"Failed to create style: {str(e)}"
+        raise
 
 
 async def format_table(filename: str, table_index: int, 
@@ -230,7 +230,7 @@ async def format_table(filename: str, table_index: int,
         else:
             return f"Failed to format table at index {table_index}."
     except Exception as e:
-        return f"Failed to format table: {str(e)}"
+        raise
 
 
 async def set_table_cell_shading(filename: str, table_index: int, row_index: int, 
@@ -288,7 +288,7 @@ async def set_table_cell_shading(filename: str, table_index: int, row_index: int
         else:
             return f"Failed to apply cell shading."
     except Exception as e:
-        return f"Failed to apply cell shading: {str(e)}"
+        raise
 
 
 async def apply_table_alternating_rows(filename: str, table_index: int, 
@@ -335,7 +335,7 @@ async def apply_table_alternating_rows(filename: str, table_index: int,
         else:
             return f"Failed to apply alternating row shading."
     except Exception as e:
-        return f"Failed to apply alternating row shading: {str(e)}"
+        raise
 
 
 async def highlight_table_header(filename: str, table_index: int, 
@@ -382,7 +382,7 @@ async def highlight_table_header(filename: str, table_index: int,
         else:
             return f"Failed to apply header highlighting."
     except Exception as e:
-        return f"Failed to apply header highlighting: {str(e)}"
+        raise
 
 
 async def merge_table_cells(filename: str, table_index: int, start_row: int, start_col: int, 
@@ -442,7 +442,7 @@ async def merge_table_cells(filename: str, table_index: int, start_row: int, sta
         else:
             return f"Failed to merge cells. Check that indices are valid."
     except Exception as e:
-        return f"Failed to merge cells: {str(e)}"
+        raise
 
 
 async def merge_table_cells_horizontal(filename: str, table_index: int, row_index: int, 
@@ -493,7 +493,7 @@ async def merge_table_cells_horizontal(filename: str, table_index: int, row_inde
         else:
             return f"Failed to merge cells horizontally. Check that indices are valid."
     except Exception as e:
-        return f"Failed to merge cells horizontally: {str(e)}"
+        raise
 
 
 async def merge_table_cells_vertical(filename: str, table_index: int, col_index: int, 
@@ -544,7 +544,7 @@ async def merge_table_cells_vertical(filename: str, table_index: int, col_index:
         else:
             return f"Failed to merge cells vertically. Check that indices are valid."
     except Exception as e:
-        return f"Failed to merge cells vertically: {str(e)}"
+        raise
 
 
 async def set_table_cell_alignment(filename: str, table_index: int, row_index: int, col_index: int,
@@ -605,7 +605,7 @@ async def set_table_cell_alignment(filename: str, table_index: int, row_index: i
         else:
             return f"Failed to set cell alignment. Check that indices are valid."
     except Exception as e:
-        return f"Failed to set cell alignment: {str(e)}"
+        raise
 
 
 async def set_table_alignment_all(filename: str, table_index: int, 
@@ -662,7 +662,7 @@ async def set_table_alignment_all(filename: str, table_index: int,
         else:
             return f"Failed to set table alignment."
     except Exception as e:
-        return f"Failed to set table alignment: {str(e)}"
+        raise
 
 
 async def set_table_column_width(filename: str, table_index: int, col_index: int, 
@@ -743,7 +743,7 @@ async def set_table_column_width(filename: str, table_index: int, col_index: int
         else:
             return f"Failed to set column width. Check that indices are valid."
     except Exception as e:
-        return f"Failed to set column width: {str(e)}"
+        raise
 
 
 async def set_table_column_widths(filename: str, table_index: int, widths: list, 
@@ -819,7 +819,7 @@ async def set_table_column_widths(filename: str, table_index: int, widths: list,
         else:
             return f"Failed to set column widths."
     except Exception as e:
-        return f"Failed to set column widths: {str(e)}"
+        raise
 
 
 async def set_table_width(filename: str, table_index: int, width: float, 
@@ -890,7 +890,7 @@ async def set_table_width(filename: str, table_index: int, width: float,
         else:
             return f"Failed to set table width."
     except Exception as e:
-        return f"Failed to set table width: {str(e)}"
+        raise
 
 
 async def auto_fit_table_columns(filename: str, table_index: int) -> str:
@@ -934,7 +934,7 @@ async def auto_fit_table_columns(filename: str, table_index: int) -> str:
         else:
             return f"Failed to set table auto-fit."
     except Exception as e:
-        return f"Failed to set table auto-fit: {str(e)}"
+        raise
 
 
 async def format_table_cell_text(filename: str, table_index: int, row_index: int, col_index: int,
@@ -1019,7 +1019,7 @@ async def format_table_cell_text(filename: str, table_index: int, row_index: int
         else:
             return f"Failed to format cell text. Check that indices are valid."
     except Exception as e:
-        return f"Failed to format cell text: {str(e)}"
+        raise
 
 
 async def set_table_cell_padding(filename: str, table_index: int, row_index: int, col_index: int,
@@ -1109,4 +1109,4 @@ async def set_table_cell_padding(filename: str, table_index: int, row_index: int
         else:
             return f"Failed to set cell padding. Check that indices are valid."
     except Exception as e:
-        return f"Failed to set cell padding: {str(e)}"
+        raise

@@ -76,7 +76,7 @@ async def protect_document(filename: str, password: str) -> str:
             else:
                  return f"Failed to encrypt document {filename}: {str(e)}. Could not restore original file."
         except Exception as restore_e:
-             return f"Failed to encrypt document {filename}: {str(e)}. Also failed to restore original file: {str(restore_e)}"
+             raise
 
 
 async def add_restricted_editing(filename: str, password: str, editable_sections: List[str]) -> str:
@@ -117,7 +117,7 @@ async def add_restricted_editing(filename: str, password: str, editable_sections
         else:
             return f"Failed to protect document {filename} with restricted editing"
     except Exception as e:
-        return f"Failed to add restricted editing: {str(e)}"
+        raise
 
 async def add_digital_signature(filename: str, signer_name: str, reason: Optional[str] = None) -> str:
     """Add a digital signature to a Word document.
@@ -168,7 +168,7 @@ async def add_digital_signature(filename: str, signer_name: str, reason: Optiona
         else:
             return f"Failed to add digital signature to document {filename}"
     except Exception as e:
-        return f"Failed to add digital signature: {str(e)}"
+        raise
 
 async def verify_document(filename: str, password: Optional[str] = None) -> str:
     """Verify document protection and/or digital signature.
@@ -216,11 +216,11 @@ async def verify_document(filename: str, password: Optional[str] = None) -> str:
                         else:
                             return f"Document signature is valid. Signed by {signature_info.get('signer')} on {signature_info.get('timestamp')}"
             except Exception as e:
-                return f"Error verifying signature: {str(e)}"
+                raise
 
         return message
     except Exception as e:
-        return f"Failed to verify document: {str(e)}"
+        raise
 
 async def unprotect_document(filename: str, password: str) -> str:
     """Remove password protection from a Word document.
@@ -259,9 +259,9 @@ async def unprotect_document(filename: str, password: str) -> str:
         return f"Document {filename} decrypted successfully."
 
     except msoffcrypto.exceptions.InvalidKeyError:
-         return f"Failed to decrypt document {filename}: Incorrect password."
+         raise
     except msoffcrypto.exceptions.InvalidFormatError:
-         return f"Failed to decrypt document {filename}: File is not encrypted or is not a supported Office format."
+         raise
     except Exception as e:
         # Attempt to restore encrypted file content on failure
         try:
@@ -272,4 +272,4 @@ async def unprotect_document(filename: str, password: str) -> str:
             else:
                  return f"Failed to decrypt document {filename}: {str(e)}. Could not restore encrypted file."
         except Exception as restore_e:
-             return f"Failed to decrypt document {filename}: {str(e)}. Also failed to restore encrypted file: {str(restore_e)}"
+             raise

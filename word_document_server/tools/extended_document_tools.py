@@ -35,7 +35,7 @@ async def get_paragraph_text_from_document(filename: str, paragraph_index: int) 
         result = get_paragraph_text(filename, paragraph_index)
         return json.dumps(result, indent=2)
     except Exception as e:
-        return f"Failed to get paragraph text: {str(e)}"
+        raise
 
 
 async def find_text_in_document(filename: str, text_to_find: str, match_case: bool = True, whole_word: bool = False) -> str:
@@ -60,7 +60,7 @@ async def find_text_in_document(filename: str, text_to_find: str, match_case: bo
         result = find_text(filename, text_to_find, match_case, whole_word)
         return json.dumps(result, indent=2)
     except Exception as e:
-        return f"Failed to search for text: {str(e)}"
+        raise
 
 
 async def convert_to_pdf(filename: str, output_filename: Optional[str] = None) -> str:
@@ -111,7 +111,7 @@ async def convert_to_pdf(filename: str, output_filename: Optional[str] = None) -
                 convert(filename, output_filename)
                 return f"Document successfully converted to PDF: {output_filename}"
             except (ImportError, Exception) as e:
-                return f"Failed to convert document to PDF: {str(e)}\nNote: docx2pdf requires Microsoft Word to be installed."
+                raise
                 
         elif system in ["Linux", "Darwin"]:  # Linux or macOS
             errors = []
@@ -181,4 +181,4 @@ async def convert_to_pdf(filename: str, output_filename: Optional[str] = None) -
             return f"PDF conversion not supported on {system} platform"
             
     except Exception as e:
-        return f"Failed to convert document to PDF: {str(e)}"
+        raise

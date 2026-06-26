@@ -44,7 +44,7 @@ async def create_document(filename: str, title: Optional[str] = None, author: Op
         
         return f"Document {filename} created successfully"
     except Exception as e:
-        return f"Failed to create document: {str(e)}"
+        raise
 
 
 async def get_document_info(filename: str) -> str:
@@ -62,7 +62,7 @@ async def get_document_info(filename: str) -> str:
         properties = get_document_properties(filename)
         return json.dumps(properties, indent=2)
     except Exception as e:
-        return f"Failed to get document info: {str(e)}"
+        raise
 
 
 async def get_document_text(filename: str) -> str:
@@ -111,7 +111,7 @@ async def list_available_documents(directory: str = ".") -> str:
         
         return result
     except Exception as e:
-        return f"Failed to list documents: {str(e)}"
+        raise
 
 
 async def copy_document(source_filename: str, destination_filename: Optional[str] = None) -> str:
@@ -206,7 +206,7 @@ async def merge_documents(target_filename: str, source_filenames: List[str], add
         target_doc.save(target_filename)
         return f"Successfully merged {len(source_filenames)} documents into {target_filename}"
     except Exception as e:
-        return f"Failed to merge documents: {str(e)}"
+        raise
 
 
 async def get_document_xml_tool(filename: str) -> str:

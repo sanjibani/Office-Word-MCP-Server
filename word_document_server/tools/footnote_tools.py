@@ -93,7 +93,7 @@ async def add_footnote_to_document(filename: str, paragraph_index: int, footnote
             doc.save(filename)
             return f"Footnote added to paragraph {paragraph_index} in {filename} (simplified approach)"
     except Exception as e:
-        return f"Failed to add footnote: {str(e)}"
+        raise
 
 
 async def add_endnote_to_document(filename: str, paragraph_index: int, endnote_text: str) -> str:
@@ -153,7 +153,7 @@ async def add_endnote_to_document(filename: str, paragraph_index: int, endnote_t
         doc.save(filename)
         return f"Endnote added to paragraph {paragraph_index} in {filename}"
     except Exception as e:
-        return f"Failed to add endnote: {str(e)}"
+        raise
 
 
 async def convert_footnotes_to_endnotes_in_document(filename: str) -> str:
@@ -237,7 +237,7 @@ async def convert_footnotes_to_endnotes_in_document(filename: str) -> str:
         
         return f"Converted {len(footnote_references)} footnotes to endnotes in {filename}"
     except Exception as e:
-        return f"Failed to convert footnotes to endnotes: {str(e)}"
+        raise
 
 
 async def add_footnote_after_text(filename: str, search_text: str, footnote_text: str, 
@@ -274,7 +274,7 @@ async def add_footnote_after_text(filename: str, search_text: str, footnote_text
         )
         return message
     except Exception as e:
-        return f"Failed to add footnote: {str(e)}"
+        raise
 
 
 async def add_footnote_before_text(filename: str, search_text: str, footnote_text: str, 
@@ -311,7 +311,7 @@ async def add_footnote_before_text(filename: str, search_text: str, footnote_tex
         )
         return message
     except Exception as e:
-        return f"Failed to add footnote: {str(e)}"
+        raise
 
 
 async def add_footnote_enhanced(filename: str, paragraph_index: int, footnote_text: str,
@@ -353,7 +353,7 @@ async def add_footnote_enhanced(filename: str, paragraph_index: int, footnote_te
         )
         return message
     except Exception as e:
-        return f"Failed to add footnote: {str(e)}"
+        raise
 
 
 async def customize_footnote_style(filename: str, numbering_format: str = "1, 2, 3", 
@@ -412,7 +412,7 @@ async def customize_footnote_style(filename: str, numbering_format: str = "1, 2,
         
         return f"Footnote style and numbering customized in {filename}"
     except Exception as e:
-        return f"Failed to customize footnote style: {str(e)}"
+        raise
 
 
 async def delete_footnote_from_document(filename: str, footnote_id: Optional[int] = None,
@@ -451,7 +451,7 @@ async def delete_footnote_from_document(filename: str, footnote_id: Optional[int
         )
         return message
     except Exception as e:
-        return f"Failed to delete footnote: {str(e)}"
+        raise
 
 
 # ============================================================================

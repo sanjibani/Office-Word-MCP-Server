@@ -59,7 +59,7 @@ def extract_document_text(doc_path: str) -> str:
         
         return "\n".join(text)
     except Exception as e:
-        return f"Failed to extract text: {str(e)}"
+        raise
 
 
 def get_document_structure(doc_path: str) -> Dict[str, Any]:
@@ -188,7 +188,7 @@ def get_document_xml(doc_path: str) -> str:
             with docx_zip.open('word/document.xml') as xml_file:
                 return xml_file.read().decode('utf-8')
     except Exception as e:
-        return f"Failed to extract XML: {str(e)}"
+        raise
 
 
 def insert_header_near_text(doc_path: str, target_text: str = None, header_title: str = "", position: str = 'after', header_style: str = 'Heading 1', target_paragraph_index: int = None) -> str:
@@ -237,7 +237,7 @@ def insert_header_near_text(doc_path: str, target_text: str = None, header_title
         else:
             return f"Header '{header_title}' (style: {header_style}) inserted {position} the target paragraph."
     except Exception as e:
-        return f"Failed to insert header: {str(e)}"
+        raise
 
 
 def insert_line_or_paragraph_near_text(doc_path: str, target_text: str = None, line_text: str = "", position: str = 'after', line_style: str = None, target_paragraph_index: int = None) -> str:
@@ -292,7 +292,7 @@ def insert_line_or_paragraph_near_text(doc_path: str, target_text: str = None, l
         else:
             return f"Line/paragraph inserted {position} the target paragraph with style '{style}'."
     except Exception as e:
-        return f"Failed to insert line/paragraph: {str(e)}"
+        raise
 
 
 def add_bullet_numbering(paragraph, num_id=1, level=0):
@@ -414,7 +414,7 @@ def insert_numbered_list_near_text(doc_path: str, target_text: str = None, list_
         else:
             return f"{list_type.capitalize()} list with {len(new_paras)} items inserted {position} the target paragraph."
     except Exception as e:
-        return f"Failed to insert numbered list: {str(e)}"
+        raise
 
 
 def is_toc_paragraph(para):
